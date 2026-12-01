@@ -15,6 +15,10 @@ section {
   max-width: 90%;
 }
 
+section img{
+  max-width: 90%;
+}
+
 .form-evento {
   background-color: #212121;
   padding: 32px 28px;

@@ -19,7 +19,7 @@ function CampoDeFormulario({ children }) {
     )
 }
 
-function Label
+function Label ;
 
 
 function FormularioDeEvento(){
