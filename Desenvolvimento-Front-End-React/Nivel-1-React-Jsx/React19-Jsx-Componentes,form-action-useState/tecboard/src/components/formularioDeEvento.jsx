@@ -3,6 +3,7 @@ import './App.css'
 // props é um OBJETO
 // props.children
 
+//props.alguma coisa
 function TituloFormulario (props) {
     return (
         <h2>
@@ -11,7 +12,7 @@ function TituloFormulario (props) {
     )
 }
 
-function CampoDeFormulario({ children }) {
+function CampoDeFormulario({children}) {
     return (
         <fieldset>
             {children}
@@ -19,8 +20,17 @@ function CampoDeFormulario({ children }) {
     )
 }
 
-function Label ;
+function Label({children, htmlFor }){
+    return(
+        <label htmlFor={htmlFor}>
+            {children}
+        </label>
+    )
+}
 
+function CampoDeEntrada(props) {
+    return <input {...props} />
+}
 
 function FormularioDeEvento(){
     return (
@@ -28,12 +38,16 @@ function FormularioDeEvento(){
             <TituloFormulario>
                 Preencha para criar um evento:
             </TituloFormulario>
-            <fieldset>
-                <label htmlFor="nome">
+            <CampoDeFormulario>
+                <Label htmlFor="nome">
                     Qual o nome do evento?
-                </label>
-                <input type="text" id="nome" placeholder='Sumner dev hits'/>
-            </fieldset>
+                </Label>
+                <CampoDeEntrada 
+                type="text" 
+                id="nome" 
+                placeholder='Sumner dev hits'
+                name="nomeEvento"/>
+            </CampoDeFormulario>
         </form>
     )
 }
