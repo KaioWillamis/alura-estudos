@@ -1,36 +1,14 @@
-import './App.css'
+import "../../App.css";
+import "./formularioDeEvento.css";
+import TituloFormulario from "../TituloFormulario/tituloFormulario";
+import CampoDeFormulario from "../CampoFormulario/campoFormulario";
+import Label from "../Label/label";
+import CampoDeEntrada from "../CampoEntrada/campoEntrada";
 
 // props é um OBJETO
 // props.children
 
 //props.alguma coisa
-function TituloFormulario (props) {
-    return (
-        <h2>
-            {props.children}
-        </h2>
-    )
-}
-
-function CampoDeFormulario({children}) {
-    return (
-        <fieldset>
-            {children}
-        </fieldset>
-    )
-}
-
-function Label({children, htmlFor }){
-    return(
-        <label htmlFor={htmlFor}>
-            {children}
-        </label>
-    )
-}
-
-function CampoDeEntrada(props) {
-    return <input {...props} />
-}
 
 function FormularioDeEvento(){
     return (

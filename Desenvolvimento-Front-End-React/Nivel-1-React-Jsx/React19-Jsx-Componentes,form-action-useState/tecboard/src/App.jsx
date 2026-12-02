@@ -1,6 +1,5 @@
 import './App.css'
-import FormularioDeEvento from './components/formularioDeEvento'
-
+import FormularioDeEvento from './components/FormularioDeEvento/formularioDeEvento'
 // no react, componentes são funções
 
 function App() {
