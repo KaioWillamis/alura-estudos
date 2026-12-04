@@ -1,6 +1,7 @@
 import './App.css'
 import FormularioDeEvento from './components/FormularioDeEvento/formularioDeEvento'
 import Tema from './components/Tema'
+import Banner from './components/Banner'
 // no react, componentes são funções
 
 function App() {
@@ -37,9 +38,10 @@ function App() {
         <header>
           <img src="/LogoBranca.png" alt="" />
         </header>
-        <section >
+        <section className='hero'>
           <img src="/Hero image com texto_Md.png" alt="" />
         </section>
+        <Banner />
         <FormularioDeEvento/>
         <section>
           <Tema tema={temas[0]}/>

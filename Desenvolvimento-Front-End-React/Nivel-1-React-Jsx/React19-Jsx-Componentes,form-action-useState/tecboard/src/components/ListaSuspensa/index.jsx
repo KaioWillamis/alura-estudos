@@ -1,6 +1,6 @@
 import './lista-suspensa.estilos.css'
 
-function ListaSuspensa(children){
+function ListaSuspensa(){
     return(
         <select className="lista-suspensa-form">
             <option value="">Selecione uma opção</option>
