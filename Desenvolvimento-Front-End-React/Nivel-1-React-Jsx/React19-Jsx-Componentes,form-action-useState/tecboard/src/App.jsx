@@ -2,6 +2,7 @@ import './App.css'
 import FormularioDeEvento from './components/FormularioDeEvento/formularioDeEvento'
 import Tema from './components/Tema'
 import Banner from './components/Banner'
+import CardEvento from './components/CardEvento'
 // no react, componentes são funções
 
 function App() {
@@ -33,6 +34,15 @@ function App() {
     },
   ]
 
+  const eventos = [
+    {
+      capa: 'https://raw.githubusercontent.com/viniciosneves/tecboard-assets/blob/main/imagem_1.png',
+      tema: temas[0],
+      data: new Date(),
+      titulo: 'Mulheres no Front',
+    }
+  ]
+
   return (
     <main>
         <header>
@@ -47,6 +57,7 @@ function App() {
           return(
             <section key={item.id}>
               <Tema tema={item} />
+              <CardEvento evento={eventos[0]} />
             </section>
           )
         })}
