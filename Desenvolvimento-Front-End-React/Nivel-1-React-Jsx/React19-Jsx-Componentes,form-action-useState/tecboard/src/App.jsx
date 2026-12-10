@@ -52,7 +52,7 @@ function App() {
           <img src="/Hero image com texto_Md.png" alt="" />
         </section>
         <Banner />
-        <FormularioDeEvento/>
+        <FormularioDeEvento temas={temas} />
         {temas.map(function (item){
           return(
             <section key={item.id}>

@@ -12,7 +12,7 @@ import ListaSuspensa from "../ListaSuspensa";
 
 //props.alguma coisa
 
-function FormularioDeEvento() {
+function FormularioDeEvento({ temas }) {
   return (
     <form className="form-evento">
       <TituloFormulario>Preencha para criar um evento:</TituloFormulario>
@@ -29,6 +29,16 @@ function FormularioDeEvento() {
         </CampoDeFormulario>
 
         <CampoDeFormulario>
+          <Label htmlFor="nomeEvento">Qual o endereço da imagem de capa</Label>
+          <CampoDeEntrada
+            type="text"
+            id="capaEvento"
+            placeholder="http://..."
+            name="capaEvento"
+          />
+        </CampoDeFormulario>
+
+        <CampoDeFormulario>
           <Label htmlFor="dataEvento">Data do evento</Label>
           <CampoDeEntrada
             type="date"
@@ -39,8 +49,8 @@ function FormularioDeEvento() {
         </CampoDeFormulario>
 
         <CampoDeFormulario>
-          <Label htmlFor="dataEvento">Data do evento</Label>
-            <ListaSuspensa/>
+          <Label htmlFor="tema">Tema do evento</Label>
+          <ListaSuspensa id="tema" name="tema" temas={temas} />
         </CampoDeFormulario>
       </div>
 
