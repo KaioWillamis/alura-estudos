@@ -12,7 +12,7 @@ import ListaSuspensa from "../ListaSuspensa";
 
 //props.alguma coisa
 
-function FormularioDeEvento({ temas }) {
+function FormularioDeEvento({ temas, aoSubmeter }) {
 
   function aoFormSubmetido(formData) {
     console.log('opa, tá na hora de criar um novo evento', formData)
@@ -24,6 +24,7 @@ function FormularioDeEvento({ temas }) {
       data: new Date(formData.get('dataEvento')),
       titulo: formData.get('nomeEvento'),
     }
+    aoSubmeter(evento);
   }
 
   return (

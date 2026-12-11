@@ -43,6 +43,11 @@ function App() {
     }
   ]
 
+  function adicionarEvento(evento){
+    eventos.push(evento);
+    console.log('eventos => ', eventos);
+  }
+
   return (
     <main>
         <header>
@@ -52,12 +57,14 @@ function App() {
           <img src="/Hero image com texto_Md.png" alt="" />
         </section>
         <Banner />
-        <FormularioDeEvento temas={temas} />
+        <FormularioDeEvento temas={temas} aoSubmeter={adicionarEvento} />
         {temas.map(function (item){
           return(
             <section key={item.id}>
               <Tema tema={item} />
-              <CardEvento evento={eventos[0]} />
+              {eventos.map(function (item, indice){
+              return <CardEvento evento={item} key={indice} />  
+            })}
             </section>
           )
         })}
