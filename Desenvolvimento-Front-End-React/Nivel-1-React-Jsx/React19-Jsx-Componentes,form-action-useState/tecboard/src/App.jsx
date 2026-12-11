@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/immutability */
+import { useState } from 'react'
 import './App.css'
 import FormularioDeEvento from './components/FormularioDeEvento/formularioDeEvento'
 import Tema from './components/Tema'
@@ -6,6 +8,15 @@ import CardEvento from './components/CardEvento'
 // no react, componentes são funções
 
 function App() {
+
+  const [eventos, setEventos] = useState([
+    {
+      capa: 'https://raw.githubusercontent.com/viniciosneves/tecboard-assets/refs/heads/main/imagem_1.png',
+      tema: temas[0],
+      data: new Date(),
+      titulo: 'Mulheres no Front',
+    }
+  ])
   
   const temas = [
     {
@@ -34,18 +45,10 @@ function App() {
     },
   ]
 
-  const eventos = [
-    {
-      capa: 'https://raw.githubusercontent.com/viniciosneves/tecboard-assets/refs/heads/main/imagem_1.png',
-      tema: temas[0],
-      data: new Date(),
-      titulo: 'Mulheres no Front',
-    }
-  ]
-
   function adicionarEvento(evento){
-    eventos.push(evento);
-    console.log('eventos => ', eventos);
+    //eventos.push(evento);
+    //console.log('eventos => ', eventos);
+    setEventos([...eventos, evento]);
   }
 
   return (
