@@ -1,12 +1,21 @@
-import React from "react"
+import React, { useEffect } from "react"
 import './dialog.style.css';
 import { useRef } from 'react'; 
 
-function Dialog () {
+function Dialog ({ isOpen, onClose}) {
     // não deveríamos fazer buscas no DOM dessa forma!
     //"Show the dialog" button opens the dialog modally
 
     const dialogRef = useRef(null);
+
+    useEffect(() =>{
+        if(isOpen){
+            openDialog();
+        }
+        else {
+            closeDialog();
+        }
+    }, [isOpen])
 
     const openDialog = () =>{
         dialogRef.current.showModal();
@@ -20,10 +29,9 @@ function Dialog () {
     return(
         <React.Fragment>
             <dialog ref={dialogRef}>
-                <button autoFocus onClick={closeDialog}>Close</button>
+                <button autoFocus onClick={onClose}>Close</button>
                 <p>This modal dialog has a groovy backdrop!</p>
             </dialog>
-            <button onClick={openDialog}>Show the dialog</button>
         </React.Fragment>
     )
 }
