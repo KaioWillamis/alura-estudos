@@ -11,6 +11,8 @@ import { ToDoList } from "./components/ToDoList"
 import  Dialog  from "./components/Dialog"
 import { useState } from "react"
 import TextInput from "./components/TextInput"
+import Button from "./components/Button"
+import TodoForm from "./components/TodoForm"
 
 const todos = [
   {
@@ -62,6 +64,10 @@ function App() {
     console.log('alternar modal')
   }
 
+  const addTodo = () => {
+    console.log('precisamos add um novo Todo')
+  }
+
   return (
     <main>
       <Container>
@@ -85,9 +91,7 @@ function App() {
           </ToDoList>
           <Footer>
             <Dialog isOpen={showDialog} onClose={toggleDialog}>
-              <form>
-                <TextInput placeholder="Digite o item que deseja adicionar"/>
-              </form>
+              <TodoForm onSubmit={addTodo}/>
             </Dialog>
             <FabButton onClick={toggleDialog}>
               <IconPlus />
