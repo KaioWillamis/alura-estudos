@@ -5,7 +5,7 @@ import Button from "../Button";
 function TodoForm({onSubmit}) {
   return (
     <form action={onSubmit} className="todo-form">
-      <TextInput required placeholder="Digite o item que deseja adicionar" />
+      <TextInput name='description' required placeholder="Digite o item que deseja adicionar" />
       <Button>Salvar item</Button>
     </form>
   );
