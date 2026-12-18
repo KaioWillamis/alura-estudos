@@ -10,8 +10,6 @@ import { ToDoItem } from "./components/ToDoItem"
 import { ToDoList } from "./components/ToDoList"
 import  Dialog  from "./components/Dialog"
 import { useState } from "react"
-import TextInput from "./components/TextInput"
-import Button from "./components/Button"
 import TodoForm from "./components/TodoForm"
 
 const todos = [
@@ -66,6 +64,7 @@ function App() {
 
   const addTodo = () => {
     console.log('precisamos add um novo Todo')
+    toggleDialog()
   }
 
   return (
